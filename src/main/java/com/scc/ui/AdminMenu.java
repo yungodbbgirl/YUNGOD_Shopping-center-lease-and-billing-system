@@ -26,7 +26,7 @@ public class AdminMenu {
             System.out.println("[6] Logout / Return to Main Menu");
             System.out.print("Choose an option: ");
 
-            String choice = scanner.nextLine();
+            String choice = scanner.nextLine().trim();
 
             switch (choice) {
                 case "1" -> viewAllUsers();
@@ -75,7 +75,11 @@ public class AdminMenu {
 
         boolean success = userDao.approveUser(userId);
         if (success) {
-            activityLogDao.logAction(currentUser.userId(), "USER_APPROVED", "Admin ID " + currentUser.userId() + " approved account for User ID " + userId);
+            activityLogDao.logAction(
+                    currentUser.userId(),
+                    "USER_APPROVED",
+                    "Admin ID " + currentUser.userId() + " approved account for User ID " + userId
+            );
             System.out.println("Success! User ID " + userId + " status has been updated to 'APPROVED'.");
         } else {
             System.out.println("Failed to approve user account.");
@@ -108,7 +112,11 @@ public class AdminMenu {
 
         boolean success = userDao.updateUserRoleAndStatus(userId, newRole, newStatus);
         if (success) {
-            activityLogDao.logAction(currentUser.userId(), "USER_UPDATED", "Admin ID " + currentUser.userId() + " changed role of User ID " + userId + " to " + newRole);
+            activityLogDao.logAction(
+                    currentUser.userId(),
+                    "USER_UPDATED",
+                    "Admin ID " + currentUser.userId() + " changed role of User ID " + userId + " to " + newRole
+            );
             System.out.println("Success! User ID " + userId + " updated to Role: " + newRole + ", Status: " + newStatus);
         } else {
             System.out.println("Failed to update user account.");
@@ -179,8 +187,8 @@ public class AdminMenu {
             return;
         }
 
-        String format = "| %-5s | %-8s | %-18s | %-35s |%-19s %n";
-        String border = "+--------+-----------------+------------------------------+------------+";
+        String format = "| %-5s | %-15s | %-20s | %-12s |%n";
+        String border = "+-------+-----------------+----------------------+--------------+";
 
         System.out.println(border);
         System.out.printf(format, "ID", "Username", "Role", "Status");
